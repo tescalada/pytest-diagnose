@@ -1,0 +1,21 @@
+[project]
+name = "pytest-diagnose"
+version = "0.1.0"
+description = "Per-test structured failure reports for LLM consumption"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = [
+    "pytest>=7.0",
+]
+
+[project.entry-points.pytest11]
+diagnose = "pytest_diagnose.plugin"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest-xdist",
+]
