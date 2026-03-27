@@ -62,6 +62,15 @@ The project must have `pytest-diagnose` installed as a dev dependency. If `--dia
 # Then: uv sync --group dev
 ```
 
+On first setup, ensure the diagnose output directory is in `.gitignore` so reports don't get committed:
+
+```
+# pytest-diagnose output
+diagnose/
+```
+
+If using a custom `--diagnose-dir`, add that directory instead.
+
 ## Failure Reports
 
 When `--diagnose` is used, each failed test produces a JSON file in the `diagnose/` directory (configurable with `--diagnose-dir`). Each file contains:
