@@ -17,5 +17,6 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
+    "pre-commit",
     "pytest-xdist",
 ]

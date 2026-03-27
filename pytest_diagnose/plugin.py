@@ -2,12 +2,13 @@ import json
 import os
 import re
 
-import pytest
 from _pytest._code.code import ReprEntry
 
 
 def pytest_addoption(parser):
-    group = parser.getgroup("diagnose", "Structured failure reports for LLM consumption")
+    group = parser.getgroup(
+        "diagnose", "Structured failure reports for LLM consumption"
+    )
     group.addoption(
         "--diagnose",
         action="store_true",
@@ -64,7 +65,9 @@ def _build_diagnosis(report):
     # Extract structured traceback and crash info
     longrepr = report.longrepr
     if hasattr(longrepr, "reprcrash") and longrepr.reprcrash is not None:
-        diagnosis["exception_type"] = _extract_exception_type(longrepr.reprcrash.message)
+        diagnosis["exception_type"] = _extract_exception_type(
+            longrepr.reprcrash.message
+        )
         diagnosis["message"] = longrepr.reprcrash.message
         diagnosis["crash_location"] = {
             "file": longrepr.reprcrash.path,
@@ -111,12 +114,14 @@ def _extract_traceback(reprtraceback):
     for entry in reprtraceback.reprentries:
         if isinstance(entry, ReprEntry) and entry.reprfileloc:
             source_lines = [line for line in entry.lines if line.strip()]
-            entries.append({
-                "file": entry.reprfileloc.path,
-                "line": entry.reprfileloc.lineno,
-                "message": entry.reprfileloc.message,
-                "source": source_lines,
-            })
+            entries.append(
+                {
+                    "file": entry.reprfileloc.path,
+                    "line": entry.reprfileloc.lineno,
+                    "message": entry.reprfileloc.message,
+                    "source": source_lines,
+                }
+            )
     return entries
 
 
